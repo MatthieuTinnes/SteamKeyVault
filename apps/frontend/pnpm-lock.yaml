@@ -201,8 +201,8 @@ importers:
         specifier: ^4.1.1
         version: 4.1.1(@vue/devtools-api@8.2.1)(typescript@5.9.3)(vue@3.5.47(typescript@5.9.3))
       primeicons:
-        specifier: ^6.0.1
-        version: 6.0.1
+        specifier: ^8.1.0
+        version: 8.1.0
       primevue:
         specifier: ^3.53.1
         version: 3.53.1(vue@3.5.47(typescript@5.9.3))
@@ -2302,8 +2302,8 @@ packages:
     resolution: {integrity: sha512-Pdlw/oPxN+aXdmM9R00JVC9WVFoCLTKJvDVLgmJ+qAffBMxsV85l/Lu7sNx4zSzPyoL2euImuEwHhOXdEgNFZQ==}
     engines: {node: ^14.15.0 || ^16.10.0 || >=18.0.0}
 
-  primeicons@6.0.1:
-    resolution: {integrity: sha512-KDeO94CbWI4pKsPnYpA1FPjo79EsY9I+M8ywoPBSf9XMXoe/0crjbUK7jcQEDHuc0ZMRIZsxH3TYLv4TUtHmAA==}
+  primeicons@8.1.0:
+    resolution: {integrity: sha512-IzkmsF957XVhx8wWabeCJ8fzzKQY+zLNrkOo7ta8fr03lC+E6A1EpcRpkP3Q0T/HLhaK9SR+Z4IMybZOT+19EA==}
 
   primevue@3.53.1:
     resolution: {integrity: sha512-Bp4peZPdhfKYXwvtsOGGh5dfgmTelm+LZEZKGs/c5mOHhsUJ6xi3EcOZoQVI6oklS946ayMQvgD5L0S7itGO0g==}
@@ -4879,7 +4879,7 @@ snapshots:
       ansi-styles: 5.2.0
       react-is: 18.3.1
 
-  primeicons@6.0.1: {}
+  primeicons@8.1.0: {}
 
   primevue@3.53.1(vue@3.5.47(typescript@5.9.3)):
     dependencies:
