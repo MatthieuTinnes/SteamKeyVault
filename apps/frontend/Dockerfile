@@ -9,8 +9,8 @@ ENV CI=true
 # Copy package files
 COPY package.json pnpm-lock.yaml pnpm-workspace.yaml ./
 
-# Install pnpm and dependencies
-RUN npm install -g pnpm && \
+# Install pnpm (the version pinned by `packageManager`) and dependencies
+RUN npm install -g "$(node -p "require('./package.json').packageManager")" && \
     pnpm install --frozen-lockfile
 
 # Copy source files

@@ -70,7 +70,7 @@ The API will be available at `http://localhost:8000/api/`
 
 ## Requirements
 
-- Python 3.10+
+- Python 3.13+
 - PostgreSQL 12+
 - Django 5.2+
 - Django Ninja
