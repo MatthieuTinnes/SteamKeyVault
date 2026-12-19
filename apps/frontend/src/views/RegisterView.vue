@@ -212,7 +212,7 @@ async function copyRecoveryPhrase() {
   try {
     await navigator.clipboard.writeText(recoveryPhrase.value)
     toast.add({ severity: 'success', summary: t('auth.recovery.copied'), detail: t('auth.recovery.copiedDetail'), life: 2000 })
-  } catch (err) {
+  } catch {
     toast.add({ severity: 'error', summary: t('common.error'), detail: t('auth.recovery.copyFailed'), life: 2000 })
   }
 }

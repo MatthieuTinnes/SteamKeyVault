@@ -147,7 +147,7 @@ function onComplete(event: { query: string }) {
   debounceTimeout.value = setTimeout(async () => {
     try {
       results.value = await searchSteamGames(query)
-    } catch (e) {
+    } catch {
       results.value = []
     } finally {
       loading.value = false

@@ -23,7 +23,7 @@ export function getCookie(name: string): string | null {
  * Axios will automatically pick up the cookie and set the X-CSRFToken header.
  */
 export async function ensureCSRFToken(): Promise<void> {
-  let csrftoken = getCookie('csrftoken')
+  const csrftoken = getCookie('csrftoken')
   
   if (!csrftoken) {
     await axios.get(`${API_BASE_URL}/users/set-csrf-token`)

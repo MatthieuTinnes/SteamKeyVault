@@ -101,7 +101,7 @@ async function onComplete(event: { query: string }) {
   loading.value = true
   try {
     results.value = await searchSteamGames(q)
-  } catch (e) {
+  } catch {
     results.value = []
   } finally {
     loading.value = false

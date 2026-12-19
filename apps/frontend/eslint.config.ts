@@ -19,10 +19,24 @@ export default defineConfigWithVueTs(
 
   pluginVue.configs['flat/essential'],
   vueTsConfigs.recommended,
-  
+
+  {
+    name: 'app/rules',
+    rules: {
+      // A warning until the existing uses are typed: it must not fail the CI yet.
+      '@typescript-eslint/no-explicit-any': 'warn',
+      'vue/multi-word-component-names': ['error', { ignores: ['Navbar', 'Toast'] }],
+    },
+  },
+
   {
     ...pluginVitest.configs.recommended,
     files: ['src/**/__tests__/*'],
+    rules: {
+      ...pluginVitest.configs.recommended.rules,
+      // It asks for `toHaveBeenCalledExactlyOnceWith`, which needs Vitest 3.
+      'vitest/prefer-called-exactly-once-with': 'off',
+    },
   },
   skipFormatting,
 )

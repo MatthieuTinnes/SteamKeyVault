@@ -255,7 +255,7 @@ async function copyRevealedKey() {
   try {
     await navigator.clipboard.writeText(revealedKey.value)
     toast.add({ severity: 'success', summary: t('share.copied'), detail: t('share.copiedDetail'), life: 2000 })
-  } catch (err) {
+  } catch {
     toast.add({ severity: 'error', summary: t('common.error'), detail: t('share.copyFailed'), life: 2000 })
   }
 }

@@ -186,7 +186,7 @@ export async function importUserGamesJson(file: File) {
   let parsed: unknown
   try {
     parsed = JSON.parse(rawText)
-  } catch (e) {
+  } catch {
     throw new Error('Invalid JSON file')
   }
 

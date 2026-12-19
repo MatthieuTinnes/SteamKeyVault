@@ -278,7 +278,7 @@ async function loadStats() {
   try {
     const res = await fetchUserStats()
     stats.value = res.data || {}
-  } catch (e) {
+  } catch {
     showErrorToast(t('account.toasts.failedAccountStats'))
   } finally {
     statsLoading.value = false

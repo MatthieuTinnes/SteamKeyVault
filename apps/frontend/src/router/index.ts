@@ -145,7 +145,8 @@ router.beforeEach((to: RouteLocationNormalized) => {
   // Backward compatibility: redirect ?lang=xx to /:lang/ path
   const langQuery = to.query.lang as string | undefined
   if (langQuery && (SUPPORTED_LOCALES as readonly string[]).includes(langQuery)) {
-    const { lang, ...restQuery } = to.query
+    const restQuery = { ...to.query }
+    delete restQuery.lang
     const newPath = to.path.replace(/^\/(en|fr)/, `/${langQuery}`)
     return { path: newPath, query: restQuery }
   }

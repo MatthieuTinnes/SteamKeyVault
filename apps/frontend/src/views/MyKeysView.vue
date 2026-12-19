@@ -68,8 +68,7 @@
 </template>
 
 <script setup lang="ts">
-import { useUserStore } from '../stores/user'
-import { computed, ref, onMounted } from 'vue'
+import { ref, onMounted } from 'vue'
 import UserGamesList from '../components/UserGamesList.vue'
 import KeysTable from '../components/KeysTable.vue'
 import GameInfo from '../components/GameInfo.vue'
@@ -85,8 +84,6 @@ import { useConfirm } from 'primevue/useconfirm'
 import { ref as vueRef } from 'vue'
 import { useI18n } from 'vue-i18n'
 
-const userStore = useUserStore()
-const user = computed(() => userStore.user)
 const games = ref<Game[]>([])
 const keys = ref<any[]>([])
 const selectedGameId = ref<number | null>(null)
