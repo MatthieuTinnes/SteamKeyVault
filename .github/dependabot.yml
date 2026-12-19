@@ -23,9 +23,11 @@ updates:
     # requirements.txt only has `>=` lower bounds, which any new version already
     # satisfies: raise them anyway.
     versioning-strategy: increase
+    # Without an exact current version, Dependabot can't tell a minor from a
+    # major, so `update-types` matches nothing: one PR for everything.
     groups:
-      minor-and-patch:
-        update-types: [minor, patch]
+      python:
+        patterns: ['*']
     commit-message:
       prefix: chore
 
