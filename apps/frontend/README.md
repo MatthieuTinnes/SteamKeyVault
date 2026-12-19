@@ -71,7 +71,8 @@ pnpm run test:unit
 ### Lint with [ESLint](https://eslint.org/)
 
 ```sh
-pnpm run lint
+pnpm run lint        # fixes what it can
+pnpm run lint:check  # reports only, as in CI
 ```
 
 ## Technologies
