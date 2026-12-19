@@ -14,7 +14,6 @@ import ToastService from 'primevue/toastservice'
 import ConfirmationService from 'primevue/confirmationservice'
 import Toast from 'primevue/toast'
 import ConfirmDialog from 'primevue/confirmdialog'
-import Aura from '@primeuix/themes/aura';
 import { i18n } from './i18n'
 
 const app = createApp(App)
@@ -22,11 +21,7 @@ const pinia = createPinia()
 const head = createHead()
 
 app.use(head)
-app.use(PrimeVue, {
-    theme: {
-        preset: Aura
-    }
-});
+app.use(PrimeVue)
 app.use(router)
 app.use(pinia)
 app.use(i18n)

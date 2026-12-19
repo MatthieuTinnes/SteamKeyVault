@@ -18,6 +18,12 @@ updates:
       # 7, which dropped the JavaScript compiler API they use.
       - dependency-name: typescript
         versions: ['>=6.1.0']
+      # From these versions on, the Prime packages are no longer MIT but under the
+      # proprietary PrimeUI license, which requires a license key.
+      - dependency-name: primeicons
+        versions: ['>=8.0.0']
+      - dependency-name: primevue
+        versions: ['>=5.0.0']
     commit-message:
       prefix: chore
 
