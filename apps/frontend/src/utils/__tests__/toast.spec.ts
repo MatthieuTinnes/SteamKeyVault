@@ -14,8 +14,7 @@ describe('toast utilities', () => {
 
       showErrorToast('Something went wrong', 'Details here')
 
-      expect(mockToast.add).toHaveBeenCalledOnce()
-      expect(mockToast.add).toHaveBeenCalledWith({
+      expect(mockToast.add).toHaveBeenCalledExactlyOnceWith({
         severity: 'error',
         summary: 'Something went wrong',
         detail: 'Details here',
@@ -51,8 +50,7 @@ describe('toast utilities', () => {
 
       showSuccessToast('Done!', 'Operation completed')
 
-      expect(mockToast.add).toHaveBeenCalledOnce()
-      expect(mockToast.add).toHaveBeenCalledWith({
+      expect(mockToast.add).toHaveBeenCalledExactlyOnceWith({
         severity: 'success',
         summary: 'Done!',
         detail: 'Operation completed',
