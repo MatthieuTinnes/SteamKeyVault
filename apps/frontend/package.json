@@ -23,7 +23,7 @@
     "axios": "^1.22.0",
     "pinia": "^4.1.1",
     "primeicons": "^8.1.0",
-    "primevue": "^3.53.1",
+    "primevue": "^5.0.6",
     "vue": "^3.5.47",
     "vue-i18n": "11.5.2",
     "vue-router": "^4.6.3",
