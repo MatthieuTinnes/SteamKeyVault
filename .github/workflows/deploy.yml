@@ -108,56 +108,17 @@ jobs:
             deploy:
               - 'deploy/**'
 
-  test-backend:
+  # Same checks as on pull requests, only for the apps that changed.
+  checks:
     needs: changes
-    if: needs.changes.outputs.backend == 'true'
-    runs-on: ubuntu-latest
-
-    steps:
-      - uses: actions/checkout@v7
-
-      - uses: actions/setup-python@v6
-        with:
-          python-version: '3.13'
-          cache: pip
-          cache-dependency-path: apps/backend/requirements.txt
-
-      - run: pip install -r requirements.txt
-        working-directory: apps/backend
-
-      - name: Run tests
-        working-directory: apps/backend
-        env:
-          DJANGO_SETTINGS_MODULE: steamkeyvault.test_settings
-        run: python manage.py test users steamkeyvault.games.tests steamkeyvault.keys.tests steamkeyvault.utils.tests steamkeyvault.steam.tests --verbosity=2
-
-  test-frontend:
-    needs: changes
-    if: needs.changes.outputs.frontend == 'true'
-    runs-on: ubuntu-latest
-
-    steps:
-      - uses: actions/checkout@v7
-
-      - uses: pnpm/action-setup@v6
-        with:
-          version: 10
-
-      - uses: actions/setup-node@v7
-        with:
-          node-version: 22
-          cache: pnpm
-          cache-dependency-path: apps/frontend/pnpm-lock.yaml
-
-      - run: pnpm install --frozen-lockfile
-        working-directory: apps/frontend
-
-      - run: pnpm run test:unit --run
-        working-directory: apps/frontend
+    uses: ./.github/workflows/checks.yml
+    with:
+      backend: ${{ needs.changes.outputs.backend == 'true' }}
+      frontend: ${{ needs.changes.outputs.frontend == 'true' }}
 
   build:
-    needs: [setup, changes, test-backend, test-frontend]
-    # A skipped test job (unchanged app) doesn't block the other app's build.
+    needs: [setup, changes, checks]
+    # Skipped checks (unchanged app) don't block the other app's build.
     if: |
       always() && !failure() && !cancelled() &&
       (needs.changes.outputs.backend == 'true' || needs.changes.outputs.frontend == 'true')

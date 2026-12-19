@@ -144,7 +144,10 @@ DJANGO_SETTINGS_MODULE=steamkeyvault.test_settings python manage.py test
 cd apps/frontend && pnpm run test:unit
 ```
 
-CI (GitHub Actions) runs both test suites on every push.
+CI (GitHub Actions) runs both test suites and the frontend build on every pull request, along with a
+build of both Docker images that is never pushed (`.github/workflows/checks.yml`). The test suites and
+the frontend build run again on `main` and on version tags before anything is deployed, on `main` only
+for the apps that changed.
 
 ---
 
