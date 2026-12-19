@@ -45,7 +45,7 @@
     "jsdom": "^22.1.0",
     "prettier": "^3.10.3",
     "typescript": "~6.0.3",
-    "vite": "^4.5.14",
+    "vite": "^8.4.4",
     "vite-plugin-vue-devtools": "1.0.0-rc.8",
     "vitest": "^1.6.1",
     "vue-tsc": "^3.4.2"
