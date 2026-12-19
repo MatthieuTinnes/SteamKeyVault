@@ -11,10 +11,11 @@ export async function getKeysForGame(userGameId: number | string) {
     await handleMissingMasterKey()
     throw new Error('Missing master key. Please log in again.')
   }
+  const masterKeyBytes = store.masterKeyBytes
   const decrypted = await Promise.all(
     res.data.map(async (item: any) => ({
       ...item,
-      key: await decryptValue(item.key, store.masterKeyBytes)
+      key: await decryptValue(item.key, masterKeyBytes)
     }))
   )
   return decrypted

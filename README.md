@@ -190,4 +190,4 @@ Before committing, ensure:
 - Backend tests pass: `python manage.py test`
 - Frontend tests pass: `pnpm run test:unit`
 - Frontend linting passes: `pnpm run lint`
-- The build succeeds: `pnpm run build`
+- The type-check and build succeed: `pnpm run build`

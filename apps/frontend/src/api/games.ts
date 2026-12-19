@@ -72,7 +72,7 @@ export async function exportUserGamesCsv() {
         keys.map(async (keyValue) => {
           const rawKey = String(keyValue ?? '')
           if (!rawKey.trim()) return rawKey
-          return decryptValue(rawKey, store.masterKeyBytes as Uint8Array)
+          return decryptValue(rawKey, store.masterKeyBytes as Uint8Array<ArrayBuffer>)
         })
       )
       return [gameName, ...decryptedKeys]
@@ -154,7 +154,7 @@ export async function exportUserGamesJson() {
     for (const k of game.keys ?? []) {
       const raw = String(k.key ?? '')
       if (raw.trim()) {
-        k.key = await decryptValue(raw, store.masterKeyBytes as Uint8Array)
+        k.key = await decryptValue(raw, store.masterKeyBytes as Uint8Array<ArrayBuffer>)
       }
     }
   }
@@ -206,7 +206,7 @@ export async function importUserGamesJson(file: File) {
           if (!keyValue) return keyEntry
           return {
             ...keyEntry,
-            key: await encryptValue(keyValue, store.masterKeyBytes as Uint8Array)
+            key: await encryptValue(keyValue, store.masterKeyBytes as Uint8Array<ArrayBuffer>)
           }
         })
       )

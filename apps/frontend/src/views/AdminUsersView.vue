@@ -124,6 +124,7 @@
 import { ref, onMounted } from 'vue'
 import { useRouter } from 'vue-router'
 import DataTable from 'primevue/datatable'
+import type { DataTableSortEvent } from 'primevue/datatable'
 import Column from 'primevue/column'
 import Button from 'primevue/button'
 import Dialog from 'primevue/dialog'
@@ -202,9 +203,9 @@ function onSearch() {
   }, 300)
 }
 
-function onSort(event: { sortField: string; sortOrder: number }) {
-  sortField.value = event.sortField
-  sortOrder.value = event.sortOrder
+function onSort(event: DataTableSortEvent) {
+  sortField.value = event.sortField as string
+  sortOrder.value = event.sortOrder as number
   currentOffset.value = 0
   loadUsers()
 }
