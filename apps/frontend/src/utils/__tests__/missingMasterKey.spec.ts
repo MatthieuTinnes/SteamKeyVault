@@ -35,12 +35,10 @@ import { showErrorToast } from '@/utils/toast'
 import { handleMissingMasterKey } from '../missingMasterKey'
 
 describe('handleMissingMasterKey', () => {
-  let originalPathname: string
   let assignMock: ReturnType<typeof vi.fn>
 
   beforeEach(() => {
     vi.clearAllMocks()
-    originalPathname = window.location.pathname
     assignMock = vi.fn()
     Object.defineProperty(window, 'location', {
       value: { pathname: '/my-keys', assign: assignMock },

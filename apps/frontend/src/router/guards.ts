@@ -7,7 +7,7 @@ async function ensureUserLoaded() {
   if (!userStore.user) {
     try {
       await userStore.fetchUser()
-    } catch (e) {
+    } catch {
       // Session invalide ou expirée
     }
   }

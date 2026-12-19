@@ -71,7 +71,6 @@ import DeleteGameModal from './DeleteGameModal.vue'
 import CustomGameInfo from './CustomGameInfo.vue'
 import Button from 'primevue/button'
 import { useDeleteGame } from '@/composables/useDeleteGame'
-import { useToast } from 'primevue/usetoast'
 import { useI18n } from 'vue-i18n'
 
 type PublicGameInfo = {
@@ -104,7 +103,6 @@ const reviews = ref<number | null>(null)
 const hasCards = ref<boolean>(false)
 const hasAchievements = ref<boolean>(false)
 const { showDeleteModal, hasKeys, openDelete, confirmDelete, onModalUpdate } = useDeleteGame()
-const toast = useToast()
 const { t } = useI18n()
 
 const showDelete = computed(() => !props.publicMode && !!props.userGameId)
@@ -120,32 +118,6 @@ const steamDbUrl = computed(() =>
 const steamCardsUrl = computed(() =>
   props.steamAppId ? `https://steamcommunity.com/market/search?sort_column=name&sort_dir=asc&category_753_Game%5B0%5D=tag_app_${props.steamAppId}&category_753_cardborder%5B0%5D=tag_cardborder_0&category_753_item_class%5B0%5D=tag_item_class_2` : null
 )
-
-const asfCommand = computed(() =>
-  props.steamAppId ? `!addlicense asf s/${props.steamAppId}` : null
-)
-
-async function copyAsfCommand() {
-  if (asfCommand.value) {
-    try {
-      await navigator.clipboard.writeText(asfCommand.value)
-      toast.add({
-        severity: 'success',
-        summary: t('gameInfo.commandCopied'),
-        detail: t('gameInfo.commandCopiedDetail'),
-        life: 3000
-      })
-    } catch (err) {
-      console.error('Failed to copy ASF command:', err)
-      toast.add({
-        severity: 'error',
-        summary: t('gameInfo.copyFailed'),
-        detail: t('gameInfo.copyFailedDetail'),
-        life: 3000
-      })
-    }
-  }
-}
 
 const steamAchievementsUrl = computed(() =>
   props.steamAppId ? `https://steamcommunity.com/stats/${props.steamAppId}/achievements` : null

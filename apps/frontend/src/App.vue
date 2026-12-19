@@ -46,7 +46,7 @@ onMounted(async () => {
   if (!userStore.user) {
     try {
       await userStore.fetchUser()
-    } catch (error) {
+    } catch {
       // User is not logged in or session expired
       console.debug('No active session found')
     }

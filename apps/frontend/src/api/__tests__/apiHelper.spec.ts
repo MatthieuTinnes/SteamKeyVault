@@ -30,7 +30,7 @@ vi.mock('@/i18n', () => ({
   },
 }))
 
-import { getCookie, ensureCSRFToken, getAxiosConfig, API_BASE_URL } from '../apiHelper'
+import { getCookie, getAxiosConfig, API_BASE_URL } from '../apiHelper'
 
 describe('apiHelper', () => {
   beforeEach(() => {

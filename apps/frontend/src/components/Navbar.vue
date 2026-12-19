@@ -77,13 +77,12 @@ import Button from 'primevue/button';
 import ThemeToggle from './ThemeToggle.vue';
 import LocaleToggle from './LocaleToggle.vue';
 import { ref, computed } from 'vue'
-import { useRouter, useRoute } from 'vue-router'
+import { useRouter } from 'vue-router'
 import { useUserStore } from '../stores/user'
 import { logoutUser } from '../api/auth'
 import { useI18n } from 'vue-i18n'
 
 const router = useRouter()
-const route = useRoute()
 const userStore = useUserStore()
 const isLoggedIn = computed(() => !!userStore.user && !!userStore.user.username)
 const isAdmin = computed(() => !!userStore.user && !!userStore.user.is_admin)
@@ -95,9 +94,6 @@ function goTo(path: string) {
   menuOpen.value = false
   userMenuOpen.value = false
   router.push(`/${locale.value}${path}`)
-}
-function isActive(path: string) {
-  return route.path === path
 }
 async function handleLogout() {
   await logoutUser()

@@ -1,4 +1,4 @@
-import { describe, it, expect, vi, beforeEach } from 'vitest'
+import { describe, it, expect, vi } from 'vitest'
 import { validatePasswordStrength } from '../passwordValidation'
 
 // Mock the i18n module so the function returns the translation key itself.

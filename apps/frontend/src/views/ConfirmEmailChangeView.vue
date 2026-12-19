@@ -59,7 +59,7 @@ onMounted(async () => {
     // Refresh user data to get the new email
     try {
       await userStore.fetchUser()
-    } catch (e) {
+    } catch {
       // Ignore error if user not logged in
     }
   } catch (error: any) {

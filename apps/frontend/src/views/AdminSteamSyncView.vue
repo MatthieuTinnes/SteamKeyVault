@@ -61,7 +61,7 @@ import Button from 'primevue/button'
 import Dialog from 'primevue/dialog'
 import { getSteamStats, refreshSteamApps } from '@/api/admin'
 import type { SteamStats } from '@/api/admin'
-import { showSuccessToast, showErrorToast } from '@/utils/toast'
+import { showErrorToast } from '@/utils/toast'
 import { useI18n } from 'vue-i18n'
 
 const router = useRouter()

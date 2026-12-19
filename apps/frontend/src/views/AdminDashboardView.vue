@@ -155,7 +155,7 @@ onMounted(async () => {
     ])
     stats.value = statsRes.data
     backendVersion.value = versionRes.data
-  } catch (error) {
+  } catch {
     showErrorToast(t('admin.statsFailed'))
   }
 })

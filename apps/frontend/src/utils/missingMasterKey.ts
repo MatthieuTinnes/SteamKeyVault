@@ -8,7 +8,7 @@ export async function handleMissingMasterKey() {
   showErrorToast(i18n.global.t('errors.missingMasterKey'), i18n.global.t('errors.loginAgain'))
   try {
     await logoutUser()
-  } catch (error) {
+  } catch {
     useCryptoStore().clearMasterKey()
     useUserStore().clearUser()
   }

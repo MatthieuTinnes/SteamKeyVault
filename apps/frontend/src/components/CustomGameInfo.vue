@@ -114,7 +114,7 @@ const emit = defineEmits<{
 }>()
 
 const convertVisible = ref(false)
-const { showDeleteModal, hasKeys, openDelete, confirmDelete, onModalUpdate } = useDeleteGame()
+const { showDeleteModal, hasKeys, openDelete, confirmDelete } = useDeleteGame()
 const { t } = useI18n()
 const toast = useToast()
 

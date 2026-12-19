@@ -20,7 +20,7 @@ export function useDeleteGame() {
       } else {
         hasKeys.value = false
       }
-    } catch (e) {
+    } catch {
       hasKeys.value = false
     }
   }
@@ -35,7 +35,7 @@ export function useDeleteGame() {
       await removeUserGame(ugid)
       toast.add({ severity: 'success', summary: t('games.deleteSuccess'), detail: t('games.deleteSuccessDetail'), life: 3000 })
       return true
-    } catch (e) {
+    } catch {
       toast.add({ severity: 'error', summary: t('games.deleteFailed'), detail: t('games.deleteFailedDetail'), life: 3000 })
       return false
     }
