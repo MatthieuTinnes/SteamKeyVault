@@ -36,7 +36,7 @@ export function generateSalt(bytes = 16): string {
   return bytesToBase64(salt)
 }
 
-export function generateMasterKeyBytes(): Uint8Array {
+export function generateMasterKeyBytes(): Uint8Array<ArrayBuffer> {
   const mk = new Uint8Array(MK_LENGTH_BYTES)
   crypto.getRandomValues(mk)
   return mk
@@ -66,7 +66,7 @@ export async function deriveKeyFromPassword(password: string, saltB64: string, p
   )
 }
 
-export async function wrapMasterKey(masterKeyBytes: Uint8Array, wrappingKey: CryptoKey): Promise<string> {
+export async function wrapMasterKey(masterKeyBytes: Uint8Array<ArrayBuffer>, wrappingKey: CryptoKey): Promise<string> {
   const iv = new Uint8Array(AES_GCM_IV_BYTES)
   crypto.getRandomValues(iv)
   const ciphertext = await crypto.subtle.encrypt(
@@ -81,7 +81,7 @@ export async function wrapMasterKey(masterKeyBytes: Uint8Array, wrappingKey: Cry
   })
 }
 
-export async function unwrapMasterKey(envelope: string, wrappingKey: CryptoKey): Promise<Uint8Array> {
+export async function unwrapMasterKey(envelope: string, wrappingKey: CryptoKey): Promise<Uint8Array<ArrayBuffer>> {
   const parsed = parseEnvelope(envelope)
   const iv = base64ToBytes(parsed.iv)
   const ciphertext = base64ToBytes(parsed.ciphertext)
@@ -93,7 +93,7 @@ export async function unwrapMasterKey(envelope: string, wrappingKey: CryptoKey):
   return new Uint8Array(plaintext)
 }
 
-export async function encryptValue(value: string, masterKeyBytes: Uint8Array): Promise<string> {
+export async function encryptValue(value: string, masterKeyBytes: Uint8Array<ArrayBuffer>): Promise<string> {
   if (!value) return value
   const key = await importMasterKey(masterKeyBytes)
   const iv = new Uint8Array(AES_GCM_IV_BYTES)
@@ -110,7 +110,7 @@ export async function encryptValue(value: string, masterKeyBytes: Uint8Array): P
   })
 }
 
-export async function decryptValue(value: string, masterKeyBytes: Uint8Array): Promise<string> {
+export async function decryptValue(value: string, masterKeyBytes: Uint8Array<ArrayBuffer>): Promise<string> {
   if (!value || !value.startsWith(`${ENVELOPE_VERSION}.`)) {
     return value
   }
@@ -142,7 +142,7 @@ function parseEnvelope(payload: string): WrappedKeyEnvelope {
   }
 }
 
-async function importMasterKey(masterKeyBytes: Uint8Array): Promise<CryptoKey> {
+async function importMasterKey(masterKeyBytes: Uint8Array<ArrayBuffer>): Promise<CryptoKey> {
   return crypto.subtle.importKey(
     'raw',
     masterKeyBytes,
@@ -160,7 +160,7 @@ function bytesToBase64(bytes: Uint8Array): string {
   return btoa(binary)
 }
 
-function base64ToBytes(base64: string): Uint8Array {
+function base64ToBytes(base64: string): Uint8Array<ArrayBuffer> {
   const binary = atob(base64)
   const bytes = new Uint8Array(binary.length)
   for (let i = 0; i < binary.length; i += 1) {

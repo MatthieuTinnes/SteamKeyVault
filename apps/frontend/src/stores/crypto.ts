@@ -38,7 +38,7 @@ function bytesToBase64(bytes: Uint8Array): string {
   return btoa(binary)
 }
 
-function base64ToBytes(base64: string): Uint8Array {
+function base64ToBytes(base64: string): Uint8Array<ArrayBuffer> {
   const binary = atob(base64)
   const bytes = new Uint8Array(binary.length)
   for (let i = 0; i < binary.length; i += 1) {
@@ -52,7 +52,7 @@ export const useCryptoStore = defineStore('crypto', () => {
   const storedMkSalt = readSessionStorage(STORAGE_KEYS.mkSalt)
   const storedKdfParams = readSessionStorage(STORAGE_KEYS.kdfParams)
 
-  let parsedMasterKey: Uint8Array | null = null
+  let parsedMasterKey: Uint8Array<ArrayBuffer> | null = null
   if (storedMasterKey) {
     try {
       parsedMasterKey = base64ToBytes(storedMasterKey)
@@ -61,7 +61,7 @@ export const useCryptoStore = defineStore('crypto', () => {
     }
   }
 
-  const masterKeyBytes = ref<Uint8Array | null>(parsedMasterKey)
+  const masterKeyBytes = ref<Uint8Array<ArrayBuffer> | null>(parsedMasterKey)
   const mkSalt = ref<string | null>(storedMkSalt)
   let parsedKdfParams: KdfParams | null = null
   if (storedKdfParams) {
@@ -74,7 +74,7 @@ export const useCryptoStore = defineStore('crypto', () => {
 
   const kdfParams = ref<KdfParams | null>(parsedKdfParams)
 
-  function setMasterKeyBytes(bytes: Uint8Array) {
+  function setMasterKeyBytes(bytes: Uint8Array<ArrayBuffer>) {
     masterKeyBytes.value = bytes
     writeSessionStorage(STORAGE_KEYS.masterKey, bytesToBase64(bytes))
   }

@@ -1,5 +1,6 @@
 import { describe, it, expect, vi, beforeEach } from 'vitest'
 import { defineComponent, createApp } from 'vue'
+import type { AxiosResponse } from 'axios'
 
 vi.mock('primevue/usetoast', () => ({
   useToast: () => ({
@@ -97,7 +98,7 @@ describe('useDeleteGame', () => {
     })
 
     it('calls removeUserGame and returns true on success', async () => {
-      vi.mocked(removeUserGame).mockResolvedValue(undefined)
+      vi.mocked(removeUserGame).mockResolvedValue({} as AxiosResponse)
 
       const { confirmDelete } = withSetup(useDeleteGame)
       const result = await confirmDelete(5)

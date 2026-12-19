@@ -3,10 +3,16 @@ import { useRoute } from 'vue-router'
 import { useHead } from '@unhead/vue'
 import { SUPPORTED_LOCALES, DEFAULT_LOCALE } from '@/i18n'
 
+type AlternateLink = {
+  rel: 'alternate'
+  hreflang: string
+  href: string
+}
+
 export function useHreflang() {
   const route = useRoute()
 
-  const links = computed(() => {
+  const links = computed<AlternateLink[]>(() => {
     const currentLocale = route.params.locale as string
     if (!currentLocale) return []
 
@@ -14,7 +20,7 @@ export function useHreflang() {
     const pathWithoutLocale = route.path.replace(new RegExp(`^/${currentLocale}`), '') || '/'
     const suffix = pathWithoutLocale === '/' ? '/' : pathWithoutLocale
 
-    const result = SUPPORTED_LOCALES.map((loc) => ({
+    const result: AlternateLink[] = SUPPORTED_LOCALES.map((loc) => ({
       rel: 'alternate',
       hreflang: loc,
       href: `${origin}/${loc}${suffix}`,

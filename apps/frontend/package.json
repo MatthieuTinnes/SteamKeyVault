@@ -5,7 +5,7 @@
   "type": "module",
   "scripts": {
     "dev": "vite",
-    "build": "vue-tsc && vite build",
+    "build": "vue-tsc --build && vite build",
     "build:debug": "vite build --sourcemap --minify false",
     "preview": "vite preview",
     "test:unit": "vitest",
@@ -47,7 +47,7 @@
     "eslint-plugin-vue": "^10",
     "jsdom": "^22.1.0",
     "prettier": "^3.6.2",
-    "typescript": "~5.2.2",
+    "typescript": "~5.9.3",
     "vite": "^4.5.14",
     "vite-plugin-vue-devtools": "1.0.0-rc.8",
     "vitest": "^1.6.1",

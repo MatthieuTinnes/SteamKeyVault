@@ -19,7 +19,7 @@ export async function createImport(file: File) {
       if (cells.length === 0) return ''
       const [gameName, ...keys] = cells
       const encryptedKeys = await Promise.all(
-        keys.map(async (key) => (key.trim() ? await encryptValue(key, store.masterKeyBytes as Uint8Array) : key))
+        keys.map(async (key) => (key.trim() ? await encryptValue(key, store.masterKeyBytes as Uint8Array<ArrayBuffer>) : key))
       )
       const row = [gameName, ...encryptedKeys]
       return row.map(escapeCsvCell).join(';')
