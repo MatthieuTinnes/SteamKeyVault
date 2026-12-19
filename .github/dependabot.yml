@@ -13,6 +13,11 @@ updates:
     groups:
       minor-and-patch:
         update-types: [minor, patch]
+    ignore:
+      # Neither typescript-eslint 8 (`<6.1.0`) nor vue-tsc 3 runs on TypeScript
+      # 7, which dropped the JavaScript compiler API they use.
+      - dependency-name: typescript
+        versions: ['>=6.1.0']
     commit-message:
       prefix: chore
 
