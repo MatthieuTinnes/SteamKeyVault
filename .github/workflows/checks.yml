@@ -62,13 +62,14 @@ jobs:
     steps:
       - uses: actions/checkout@v7
 
+      # The pnpm version comes from `packageManager`, as in the Dockerfile.
       - uses: pnpm/action-setup@v6
         with:
-          version: 10
+          package_json_file: apps/frontend/package.json
 
       - uses: actions/setup-node@v7
         with:
-          node-version: 22
+          node-version: 24
           cache: pnpm
           cache-dependency-path: apps/frontend/pnpm-lock.yaml
 

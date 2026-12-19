@@ -53,8 +53,8 @@ Frontend (Vue 3 + Vite)    Backend (Django Ninja)    Database (PostgreSQL)
 
 ## Prerequisites
 
-- **Python** 3.11+
-- **Node.js** 22+ / **pnpm** 10+
+- **Python** 3.13+
+- **Node.js** 24+ / **pnpm** 12 (version pinned in `apps/frontend/package.json`)
 - **PostgreSQL** 15+ (or SQLite for testing)
 - **Docker** + **Docker Compose** (optional, for containerized deployment)
 

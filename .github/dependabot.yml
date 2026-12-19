@@ -1,0 +1,55 @@
+version: 2
+
+# Weekly update PRs, grouped so that one PR per ecosystem bumps every minor and
+# patch version at once; majors come one PR each, since they may need code
+# changes. The commit prefixes follow the Conventional Commits and keep these
+# updates out of the release notes (cliff.toml).
+updates:
+  # pnpm is covered by the npm ecosystem.
+  - package-ecosystem: npm
+    directory: /apps/frontend
+    schedule:
+      interval: weekly
+    groups:
+      minor-and-patch:
+        update-types: [minor, patch]
+    commit-message:
+      prefix: chore
+
+  - package-ecosystem: pip
+    directory: /apps/backend
+    schedule:
+      interval: weekly
+    # requirements.txt only has `>=` lower bounds, which any new version already
+    # satisfies: raise them anyway.
+    versioning-strategy: increase
+    groups:
+      minor-and-patch:
+        update-types: [minor, patch]
+    commit-message:
+      prefix: chore
+
+  # Actions are pinned by major tag (`@v7`): one PR for all of them.
+  - package-ecosystem: github-actions
+    directory: /
+    schedule:
+      interval: weekly
+    groups:
+      actions:
+        patterns: ['*']
+    commit-message:
+      prefix: ci
+
+  - package-ecosystem: docker
+    directories: [/apps/backend, /apps/frontend]
+    schedule:
+      interval: weekly
+    groups:
+      images:
+        update-types: [minor, patch]
+    ignore:
+      # A Node major bump is done by hand, together with the CI (setup-node).
+      - dependency-name: node
+        update-types: [version-update:semver-major]
+    commit-message:
+      prefix: chore
