@@ -32,11 +32,6 @@ export default defineConfigWithVueTs(
   {
     ...pluginVitest.configs.recommended,
     files: ['src/**/__tests__/*'],
-    rules: {
-      ...pluginVitest.configs.recommended.rules,
-      // It asks for `toHaveBeenCalledExactlyOnceWith`, which needs Vitest 3.
-      'vitest/prefer-called-exactly-once-with': 'off',
-    },
   },
   skipFormatting,
 )
