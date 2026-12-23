@@ -1,5 +1,5 @@
 import { generateMnemonic } from '@scure/bip39'
-import { wordlist } from '@scure/bip39/wordlists/english'
+import { wordlist } from '@scure/bip39/wordlists/english.js'
 
 const KDF_ITERATIONS = 310000
 const KDF_HASH = 'SHA-256'
