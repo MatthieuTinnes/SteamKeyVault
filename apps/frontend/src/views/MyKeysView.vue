@@ -6,7 +6,7 @@
         <h3><i class="pi pi-list"></i> {{ t('myKeys.yourGames') }}</h3>
         <div class="header-actions">
           <Button icon="pi pi-ellipsis-v" class="p-button-text overflow-btn" @click="op && op.toggle($event)" :aria-label="t('myKeys.moreActions')" />
-          <OverlayPanel ref="op">
+          <Popover ref="op">
             <div class="overflow-menu">
               <button class="menu-item" @click="exportForLesTrades(); op && op.hide()">
                 <i class="pi pi-external-link"></i>
@@ -22,7 +22,7 @@
                 <span>{{ t('myKeys.deleteAllUsed') }}</span>
               </button>
             </div>
-          </OverlayPanel>
+          </Popover>
         </div>
       </div>
       <div class="games-list-container">
@@ -78,7 +78,7 @@ import { getUserGames } from '../api/games'
 import { getKeysForGame, removeAllUsedKeys } from '../api/keys'
 import type { Game } from '@/models/Game';
 import Button from 'primevue/button'
-import OverlayPanel from 'primevue/overlaypanel'
+import Popover from 'primevue/popover'
 import { useToast } from 'primevue/usetoast'
 import { useConfirm } from 'primevue/useconfirm'
 import { ref as vueRef } from 'vue'
@@ -102,7 +102,7 @@ onMounted(async () => {
 
 const toast = useToast()
 const confirm = useConfirm()
-const op = vueRef<InstanceType<typeof OverlayPanel> | null>(null)
+const op = vueRef<InstanceType<typeof Popover> | null>(null)
 const { t } = useI18n()
 
 function exportForLesTrades() {

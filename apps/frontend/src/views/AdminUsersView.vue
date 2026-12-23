@@ -114,7 +114,7 @@
       </p>
       <template #footer>
         <Button :label="t('common.cancel')" @click="showClearDialog = false" severity="secondary" />
-        <Button :label="t('admin.users.deleteGamesKeys')" @click="clearUserGamesAndKeys" severity="warning" :loading="clearing" />
+        <Button :label="t('admin.users.deleteGamesKeys')" @click="clearUserGamesAndKeys" severity="warn" :loading="clearing" />
       </template>
     </Dialog>
   </div>

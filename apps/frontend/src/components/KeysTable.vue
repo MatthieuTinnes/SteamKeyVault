@@ -71,14 +71,14 @@
     </div>
 
     <!-- Add Key Dialog -->
-    <Dialog v-model:visible="showAddKeyDialog" :header="t('keys.addDialogTitle')" :modal="true" :style="{ width: 'min(30rem, 90vw)' }" class="p-fluid">
+    <Dialog v-model:visible="showAddKeyDialog" :header="t('keys.addDialogTitle')" :modal="true" :style="{ width: 'min(30rem, 90vw)' }">
       <div class="field">
         <label for="add_key">{{ t('keys.keyLabel') }}</label>
-        <InputText id="add_key" v-model="newKey" :placeholder="t('keys.keyPlaceholder')" />
+        <InputText id="add_key" fluid v-model="newKey" :placeholder="t('keys.keyPlaceholder')" />
       </div>
       <div class="field">
         <label for="add_current_use">{{ t('keys.usageOptional') }}</label>
-        <Dropdown id="add_current_use" v-model="newCurrentUse" :options="currentUseOptions" optionLabel="label" optionValue="value" :placeholder="t('keys.usagePlaceholder')" />
+        <Select id="add_current_use" fluid v-model="newCurrentUse" :options="currentUseOptions" optionLabel="label" optionValue="value" :placeholder="t('keys.usagePlaceholder')" />
       </div>
       <template #footer>
         <Button :label="t('common.cancel')" icon="pi pi-times" text @click="showAddKeyDialog = false" />
@@ -87,14 +87,14 @@
     </Dialog>
 
     <!-- Edit Key Dialog -->
-    <Dialog v-model:visible="showEditKeyDialog" :header="t('keys.editDialogTitle')" :modal="true" :style="{ width: 'min(30rem, 90vw)' }" class="p-fluid">
+    <Dialog v-model:visible="showEditKeyDialog" :header="t('keys.editDialogTitle')" :modal="true" :style="{ width: 'min(30rem, 90vw)' }">
       <div class="field">
         <label for="edit_key">{{ t('keys.keyLabel') }}</label>
-        <InputText id="edit_key" v-model="editKeyValue" />
+        <InputText id="edit_key" fluid v-model="editKeyValue" />
       </div>
       <div class="field">
         <label for="edit_current_use">{{ t('keys.usageLabel') }}</label>
-        <Dropdown id="edit_current_use" v-model="editCurrentUse" :options="currentUseOptions" optionLabel="label" optionValue="value" :placeholder="t('keys.usagePlaceholder')" />
+        <Select id="edit_current_use" fluid v-model="editCurrentUse" :options="currentUseOptions" optionLabel="label" optionValue="value" :placeholder="t('keys.usagePlaceholder')" />
       </div>
       <div class="field-checkbox">
         <Checkbox v-model="editUsed" :binary="true" inputId="edit_used" />
@@ -119,10 +119,10 @@
     </Dialog>
 
     <!-- Share Key Dialog -->
-    <Dialog v-model:visible="showShareDialog" :header="t('keys.shareDialogTitle')" :modal="true" :style="{ width: 'min(32rem, 92vw)' }" class="p-fluid">
+    <Dialog v-model:visible="showShareDialog" :header="t('keys.shareDialogTitle')" :modal="true" :style="{ width: 'min(32rem, 92vw)' }">
       <div class="field">
         <label for="share_link">{{ t('keys.shareLink') }}</label>
-        <InputText id="share_link" v-model="shareLink" readonly />
+        <InputText id="share_link" fluid v-model="shareLink" readonly />
         <small v-if="shareExpiresAt" class="hint">{{ t('keys.expiresOn', { date: formatDateTime(shareExpiresAt) }) }}</small>
       </div>
       <template #footer>
@@ -142,7 +142,7 @@ import Button from 'primevue/button';
 import InputText from 'primevue/inputtext';
 import Checkbox from 'primevue/checkbox';
 import Dialog from 'primevue/dialog';
-import Dropdown from 'primevue/dropdown';
+import Select from 'primevue/select';
 import type { Key } from '@/models/Key';
 import { CURRENT_USE_VALUES } from '@/models/Key';
 import { addKey, updateKey, removeKey, createShareLink, cancelShareLink } from '../api/keys'

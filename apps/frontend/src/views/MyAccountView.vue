@@ -130,7 +130,7 @@
         </div>
         <div class="form-group">
           <label for="language">{{ t('account.preferences.language') }}</label>
-          <Dropdown
+          <Select
             id="language"
             v-model="selectedLocale"
             :options="localeOptions"
@@ -150,7 +150,7 @@ import { ref, computed, onMounted, watch } from 'vue'
 import InputText from 'primevue/inputtext'
 import Button from 'primevue/button'
 import Password from 'primevue/password'
-import Dropdown from 'primevue/dropdown'
+import Select from 'primevue/select'
 import { useRouter } from 'vue-router'
 import { useUserStore } from '@/stores/user'
 import { useCryptoStore } from '@/stores/crypto'
