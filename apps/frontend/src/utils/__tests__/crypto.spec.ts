@@ -9,6 +9,9 @@ import {
   wrapMasterKey,
   unwrapMasterKey,
   deriveKeyFromPassword,
+  deriveShareSecret,
+  shareSecretToHash,
+  shareSecretFromHash,
 } from '../crypto'
 
 describe('getDefaultKdfParams', () => {
@@ -137,5 +140,34 @@ describe('wrapMasterKey / unwrapMasterKey', () => {
 
     const envelope = await wrapMasterKey(masterKeyBytes, wrappingKey)
     await expect(unwrapMasterKey(envelope, wrongKey)).rejects.toThrow()
+  })
+})
+
+describe('share secret', () => {
+  it('is stable for a key, and differs between keys and vaults', async () => {
+    const masterKeyBytes = generateMasterKeyBytes()
+    const secret = await deriveShareSecret(masterKeyBytes, 1)
+
+    expect(secret.length).toBe(32)
+    expect(secret).not.toEqual(masterKeyBytes)
+    expect(await deriveShareSecret(masterKeyBytes, 1)).toEqual(secret)
+    expect(await deriveShareSecret(masterKeyBytes, 2)).not.toEqual(secret)
+    expect(await deriveShareSecret(generateMasterKeyBytes(), 1)).not.toEqual(secret)
+  })
+
+  it('round-trips through a URL-safe fragment', () => {
+    // 0xfb and 0xff give `+` and `/` in plain base64
+    const secret = new Uint8Array(32).map((_, i) => (i % 2 ? 0xff : 0xfb))
+    const hash = shareSecretToHash(secret)
+
+    expect(hash).toMatch(/^#[A-Za-z0-9_-]{43}$/)
+    expect(shareSecretFromHash(hash)).toEqual(secret)
+  })
+
+  it('rejects a missing, truncated or malformed fragment', () => {
+    const hash = shareSecretToHash(generateMasterKeyBytes())
+    for (const invalid of ['', '#', hash.slice(0, -1), hash.slice(0, 20), `${hash}abcd`, '#not base64!']) {
+      expect(shareSecretFromHash(invalid)).toBeNull()
+    }
   })
 })

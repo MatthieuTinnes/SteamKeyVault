@@ -21,7 +21,7 @@ Try it now ! [steamkeyvault.com](https://steamkeyvault.com)
 ## Features
 
 - **Client-side encryption** — Master key derived from your password via KDF; keys are wrapped before leaving the browser. The server never sees plaintext keys.
-- **Secure sharing** — Generate expiring, single-use share tokens for any key.
+- **Secure sharing** — Generate expiring, single-use share links for any key. The shared key is encrypted in the browser, and its secret stays in the URL fragment, which is never sent to the server.
 - **Steam API integration** — Auto-fetch game metadata (name, images, publisher) by Steam App ID.
 - **Bulk import** — Import multiple keys at once (with configurable limits).
 - **User administration** — Admin dashboard with user management and action logs.

@@ -1,7 +1,7 @@
 import axios from 'axios'
 import { API_BASE_URL, getAxiosConfig } from './apiHelper'
 import { useCryptoStore } from '@/stores/crypto'
-import { decryptValue, encryptValue } from '@/utils/crypto'
+import { decryptValue, deriveShareSecret, encryptValue, shareSecretToHash } from '@/utils/crypto'
 import { handleMissingMasterKey } from '@/utils/missingMasterKey'
 
 export async function getKeysForGame(userGameId: number | string) {
@@ -52,8 +52,15 @@ export async function removeKey(userGameId: number, keyId: number | string) {
 }
 
 export async function createShareLink(keyId: number, keyValue: string) {
-  const res = await axios.post(`${API_BASE_URL}/keys/share/${keyId}/create`, { key: keyValue }, getAxiosConfig())
-  return res.data
+  const store = useCryptoStore()
+  if (!store.masterKeyBytes) {
+    await handleMissingMasterKey()
+    throw new Error('Missing master key. Please log in again.')
+  }
+  const secret = await deriveShareSecret(store.masterKeyBytes, keyId)
+  const encrypted = await encryptValue(keyValue, secret)
+  const res = await axios.post(`${API_BASE_URL}/keys/share/${keyId}/create`, { key: encrypted }, getAxiosConfig())
+  return { ...res.data, share_url: `${res.data.share_url}${shareSecretToHash(secret)}` }
 }
 
 export async function getShareInfo(token: string) {
@@ -61,11 +68,20 @@ export async function getShareInfo(token: string) {
   return res.data
 }
 
-export async function revealSharedKey(token: string, turnstileToken: string, message?: string) {
+/** The link was consumed, but its secret does not decrypt the key. */
+export class ShareDecryptError extends Error {}
+
+/** `secret` is null for the links created before shared keys were encrypted. */
+export async function revealSharedKey(token: string, secret: Uint8Array<ArrayBuffer> | null, turnstileToken: string, message?: string) {
   const payload: Record<string, string> = { turnstile_token: turnstileToken }
   if (message && message.trim()) payload.message = message.trim()
   const res = await axios.post(`${API_BASE_URL}/keys/share/${token}/reveal`, payload, getAxiosConfig())
-  return res.data
+  if (!secret) return res.data
+  try {
+    return { ...res.data, key: await decryptValue(res.data.key, secret) }
+  } catch {
+    throw new ShareDecryptError('Unable to decrypt the shared key')
+  }
 }
 
 export async function sendShareMessage(token: string, turnstileToken: string, message: string) {

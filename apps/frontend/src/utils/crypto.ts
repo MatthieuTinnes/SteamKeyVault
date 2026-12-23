@@ -6,6 +6,7 @@ const KDF_HASH = 'SHA-256'
 const MK_LENGTH_BYTES = 32
 const AES_GCM_IV_BYTES = 12
 const ENVELOPE_VERSION = 'v1'
+const SHARE_SECRET_BYTES = 32
 
 export interface WrappedKeyEnvelope {
   version: string
@@ -124,6 +125,40 @@ export async function decryptValue(value: string, masterKeyBytes: Uint8Array<Arr
     ciphertext
   )
   return new TextDecoder().decode(plaintext)
+}
+
+/**
+ * Derives the secret that encrypts a shared key. It is derived rather than random so that
+ * reopening the share dialog gives the same link, without storing the secret anywhere.
+ */
+export async function deriveShareSecret(masterKeyBytes: Uint8Array<ArrayBuffer>, keyId: number): Promise<Uint8Array<ArrayBuffer>> {
+  const keyMaterial = await crypto.subtle.importKey('raw', masterKeyBytes, 'HKDF', false, ['deriveBits'])
+  const bits = await crypto.subtle.deriveBits(
+    {
+      name: 'HKDF',
+      hash: 'SHA-256',
+      salt: new Uint8Array(),
+      info: new TextEncoder().encode(`steamkeyvault:share:${keyId}`)
+    },
+    keyMaterial,
+    SHARE_SECRET_BYTES * 8
+  )
+  return new Uint8Array(bits)
+}
+
+/** Encodes a share secret as a URL fragment, `#` included. Browsers never send it to the server. */
+export function shareSecretToHash(secret: Uint8Array): string {
+  return `#${bytesToBase64(secret).replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, '')}`
+}
+
+/** Returns null when the fragment is missing or incomplete. */
+export function shareSecretFromHash(hash: string): Uint8Array<ArrayBuffer> | null {
+  try {
+    const secret = base64ToBytes(hash.replace(/^#/, '').replace(/-/g, '+').replace(/_/g, '/'))
+    return secret.length === SHARE_SECRET_BYTES ? secret : null
+  } catch {
+    return null
+  }
 }
 
 function serializeEnvelope(envelope: WrappedKeyEnvelope): string {

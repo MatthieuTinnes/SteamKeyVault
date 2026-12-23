@@ -175,6 +175,10 @@ KEY_ERROR_MESSAGES = {
         'en': 'Key is required to create a share link.',
         'fr': 'La clé est requise pour créer un lien de partage.',
     },
+    'key_not_encrypted': {
+        'en': 'The key must be encrypted before it is shared. Please reload the page and try again.',
+        'fr': "La clé doit être chiffrée avant d'être partagée. Veuillez recharger la page et réessayer.",
+    },
     'share_create_failed': {
         'en': 'Unable to create share link. Please try again.',
         'fr': "Impossible de créer le lien de partage. Veuillez réessayer.",

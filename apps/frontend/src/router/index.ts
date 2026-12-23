@@ -148,7 +148,7 @@ router.beforeEach((to: RouteLocationNormalized) => {
     const restQuery = { ...to.query }
     delete restQuery.lang
     const newPath = to.path.replace(/^\/(en|fr)/, `/${langQuery}`)
-    return { path: newPath, query: restQuery }
+    return { path: newPath, query: restQuery, hash: to.hash }
   }
 })
 

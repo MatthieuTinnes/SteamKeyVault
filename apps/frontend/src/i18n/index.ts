@@ -370,7 +370,8 @@ const messages = {
         expectTitle: 'What to expect as a user',
         expectList: [
           'After logout or clearing your browser session, you must log in again to see keys.',
-          'Imports are encrypted locally before upload. Your data never travels unprotected.'
+          'Imports are encrypted locally before upload. Your data never travels unprotected.',
+          'The encryption code is served by the instance you use, so you still rely on its operator to serve it unmodified.'
         ]
       },
       managingLibrary: {
@@ -444,6 +445,8 @@ const messages = {
         behaviorTitle: 'How share links work',
         behaviorList: [
           'Each link can be used only once. The key is revealed exactly one time.',
+          'The key is encrypted in your browser. The secret that decrypts it is the part of the link after #, which browsers never send to the server.',
+          'Anyone who has the full link can reveal the key: send it only to the recipient.',
           'A captcha protects against automated bots.',
           'The recipient can send you a short message after revealing the key.',
           'You can revoke any active link from the share dialog at any time.',
@@ -537,7 +540,7 @@ const messages = {
           },
           {
             q: 'Can I share a key safely?',
-            a: 'Yes. Share links are single-use, CAPTCHA-protected, and can be revoked at any time. Once the key is revealed, it is automatically marked as used.'
+            a: 'Yes. Shared keys are encrypted, and the server never receives the secret contained in the link. Share links are single-use, CAPTCHA-protected, and can be revoked at any time. Once the key is revealed, it is automatically marked as used.'
           },
           {
             q: 'What happens if a Steam game is removed from the store?',
@@ -886,6 +889,8 @@ const messages = {
       keyRevealed: 'Key revealed',
       keyRevealedDetail: 'The key is now visible.',
       invalidLink: 'Invalid link.',
+      incompleteLink: 'This link is incomplete: the part after # is missing. Ask the donor for the full link.',
+      decryptFailed: 'The key could not be decrypted with this link. Ask the donor for a new one.',
       revealFailed: 'Unable to reveal the key.',
       messageTooLong: 'Message must be 100 characters or less.',
       sent: 'Sent',
@@ -1378,7 +1383,8 @@ const messages = {
         expectTitle: 'Ce à quoi vous devez vous attendre',
         expectList: [
           'Après déconnexion ou nettoyage de session, vous devez vous reconnecter pour voir vos clés.',
-          'Les imports sont chiffrés localement avant envoi. Vos données ne transitent jamais non protégées.'
+          'Les imports sont chiffrés localement avant envoi. Vos données ne transitent jamais non protégées.',
+          'Le code de chiffrement est servi par l\'instance que vous utilisez : vous dépendez donc de son opérateur pour qu\'il ne soit pas modifié.'
         ]
       },
       managingLibrary: {
@@ -1452,6 +1458,8 @@ const messages = {
         behaviorTitle: 'Fonctionnement des liens de partage',
         behaviorList: [
           'Chaque lien ne peut être utilisé qu\'une seule fois. La clé est révélée exactement une fois.',
+          'La clé est chiffrée dans votre navigateur. Le secret qui la déchiffre est la partie du lien après #, que les navigateurs n\'envoient jamais au serveur.',
+          'Toute personne disposant du lien complet peut révéler la clé : ne l\'envoyez qu\'au destinataire.',
           'Un captcha protège contre les robots automatisés.',
           'Le destinataire peut vous envoyer un court message après avoir révélé la clé.',
           'Vous pouvez révoquer tout lien actif depuis la fenêtre de partage à tout moment.',
@@ -1545,7 +1553,7 @@ const messages = {
           },
           {
             q: 'Puis-je partager une clé en toute sécurité ?',
-            a: 'Oui. Les liens de partage sont à usage unique, protégés par un captcha et révocables à tout moment. Une fois la clé révélée, elle est automatiquement marquée comme utilisée.'
+            a: 'Oui. Les clés partagées sont chiffrées, et le serveur ne reçoit jamais le secret contenu dans le lien. Les liens de partage sont à usage unique, protégés par un captcha et révocables à tout moment. Une fois la clé révélée, elle est automatiquement marquée comme utilisée.'
           },
           {
             q: 'Que se passe-t-il si un jeu Steam est retiré du store ?',
@@ -1894,6 +1902,8 @@ const messages = {
       keyRevealed: 'Clé révélée',
       keyRevealedDetail: 'La clé est maintenant visible.',
       invalidLink: 'Lien invalide.',
+      incompleteLink: 'Ce lien est incomplet : la partie après # est manquante. Demandez le lien complet au donateur.',
+      decryptFailed: 'La clé n\'a pas pu être déchiffrée avec ce lien. Demandez-en un nouveau au donateur.',
       revealFailed: 'Impossible de révéler la clé.',
       messageTooLong: 'Le message doit faire 100 caractères ou moins.',
       sent: 'Envoyé',
