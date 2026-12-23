@@ -36,6 +36,8 @@ vi.mock('@/stores/crypto', () => ({
 vi.mock('@/utils/crypto', () => ({
   decryptValue: vi.fn(async (val: string) => `decrypted_${val}`),
   encryptValue: vi.fn(async (val: string) => `encrypted_${val}`),
+  deriveShareSecret: vi.fn(async () => new Uint8Array(32)),
+  shareSecretToHash: vi.fn(() => '#secret'),
 }))
 
 vi.mock('@/utils/missingMasterKey', () => ({
@@ -43,7 +45,8 @@ vi.mock('@/utils/missingMasterKey', () => ({
 }))
 
 import axios from 'axios'
-import { getKeysForGame, addKey, updateKey, removeKey, createShareLink, getShareInfo, revealSharedKey, cancelShareLink, removeAllUsedKeys } from '../keys'
+import { getKeysForGame, addKey, updateKey, removeKey, createShareLink, getShareInfo, revealSharedKey, cancelShareLink, removeAllUsedKeys, ShareDecryptError } from '../keys'
+import { decryptValue } from '@/utils/crypto'
 
 describe('keys API', () => {
   beforeEach(() => {
@@ -116,16 +119,16 @@ describe('keys API', () => {
   })
 
   describe('createShareLink', () => {
-    it('calls POST share/create', async () => {
-      vi.mocked(axios.post).mockResolvedValue({ data: { token: 'abc' } })
+    it('sends the encrypted key and keeps the secret in the link', async () => {
+      vi.mocked(axios.post).mockResolvedValue({ data: { token: 'abc', share_url: 'http://test/share/abc' } })
 
       const result = await createShareLink(1, 'MY-KEY')
       expect(axios.post).toHaveBeenCalledWith(
         'http://test/api/keys/share/1/create',
-        { key: 'MY-KEY' },
+        { key: 'encrypted_MY-KEY' },
         { withCredentials: true },
       )
-      expect(result).toEqual({ token: 'abc' })
+      expect(result).toEqual({ token: 'abc', share_url: 'http://test/share/abc#secret' })
     })
   })
 
@@ -143,7 +146,7 @@ describe('keys API', () => {
     it('sends turnstile token and optional message', async () => {
       vi.mocked(axios.post).mockResolvedValue({ data: { key: 'ABC' } })
 
-      const result = await revealSharedKey('t1', 'cf_token', 'thanks!')
+      const result = await revealSharedKey('t1', null, 'cf_token', 'thanks!')
       expect(axios.post).toHaveBeenCalledWith(
         'http://test/api/keys/share/t1/reveal',
         { turnstile_token: 'cf_token', message: 'thanks!' },
@@ -155,12 +158,31 @@ describe('keys API', () => {
     it('does not include message when empty', async () => {
       vi.mocked(axios.post).mockResolvedValue({ data: { key: 'ABC' } })
 
-      await revealSharedKey('t1', 'cf_token', '')
+      await revealSharedKey('t1', null, 'cf_token', '')
       expect(axios.post).toHaveBeenCalledWith(
         'http://test/api/keys/share/t1/reveal',
         { turnstile_token: 'cf_token' },
         { withCredentials: true },
       )
+    })
+
+    it('decrypts the key without sending the secret', async () => {
+      vi.mocked(axios.post).mockResolvedValue({ data: { key: 'ABC' } })
+
+      const result = await revealSharedKey('t1', new Uint8Array(32), 'cf_token')
+      expect(axios.post).toHaveBeenCalledWith(
+        'http://test/api/keys/share/t1/reveal',
+        { turnstile_token: 'cf_token' },
+        { withCredentials: true },
+      )
+      expect(result).toEqual({ key: 'decrypted_ABC' })
+    })
+
+    it('reports a secret that does not match', async () => {
+      vi.mocked(axios.post).mockResolvedValue({ data: { key: 'ABC' } })
+      vi.mocked(decryptValue).mockRejectedValueOnce(new Error('OperationError'))
+
+      await expect(revealSharedKey('t1', new Uint8Array(32), 'cf_token')).rejects.toBeInstanceOf(ShareDecryptError)
     })
   })
 

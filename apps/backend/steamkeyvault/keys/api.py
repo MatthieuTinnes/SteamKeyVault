@@ -16,6 +16,7 @@ from steamkeyvault.utils.mailer import Mailer
 from steamkeyvault.utils.i18n import get_request_locale, translate_message, normalize_locale
 from steamkeyvault.utils.turnstile import require_turnstile
 from steamkeyvault.utils.i18n_messages import KEY_ERROR_MESSAGES
+from .helpers import is_encrypted_envelope
 from .models import Key, ShareKeyToken
 logger = logging.getLogger(__name__)
 
@@ -66,6 +67,7 @@ class KeyUpdateIn(Schema):
 
 
 class ShareCreateIn(Schema):
+    # Encrypted by the browser. The secret is only in the fragment of the share link.
     key: str
 
 
@@ -88,6 +90,7 @@ class ShareInfoOut(Schema):
     expired: bool
     used: bool
     message_sent: bool
+    encrypted: bool
 
 
 class ShareRevealIn(Schema):
@@ -211,6 +214,8 @@ def create_share_link(request, key_id: int, payload: ShareCreateIn):
     shared_key = (payload.key or '').strip()
     if not shared_key:
         return 400, {"error": translate_message(KEY_ERROR_MESSAGES, 'key_required', locale)}
+    if not is_encrypted_envelope(shared_key):
+        return 400, {"error": translate_message(KEY_ERROR_MESSAGES, 'key_not_encrypted', locale)}
 
     now = timezone.now()
     game = key_obj.userGame
@@ -306,6 +311,8 @@ def get_share_info(request, token: str):
         expired=expired,
         used=share.key.used,
         message_sent=bool(share.message_sent_at),
+        # Links created before shares were encrypted have no secret in their URL
+        encrypted=is_encrypted_envelope(share.shared_key),
     )
 
 
@@ -349,12 +356,15 @@ def reveal_share_key(request, token: str, payload: ShareRevealIn):
         else:
             logger.error("Failed to send share message email to donor user_id=%s for token=%s", donor.pk, token)
 
-    share.save(update_fields=["revealed_at", "message_sent_at"])
+    # The link is single-use: do not keep the key once it is revealed
+    shared_key = share.shared_key
+    share.shared_key = ''
+    share.save(update_fields=["shared_key", "revealed_at", "message_sent_at"])
     share.key.used = True
     share.key.save(update_fields=["used", "date_used"])
 
     return 200, ShareRevealOut(
-        key=share.shared_key,
+        key=shared_key,
         game_name=share.game_name or game.name,
         donor_username=share.donor_username or donor.username,
     )

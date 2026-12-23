@@ -7,6 +7,7 @@ from apscheduler.triggers.cron import CronTrigger
 from django_apscheduler.jobstores import DjangoJobStore
 from django_apscheduler import util
 
+from steamkeyvault.keys.helpers import purge_finished_shares
 from steamkeyvault.steam.helpers import fetch_and_store_steam_apps
 
 logger = logging.getLogger(__name__)
@@ -21,6 +22,12 @@ def sync_steam_apps():
         logger.info("Scheduled task: Steam app sync completed. Stored: %d", result.get("stored", 0))
     else:
         logger.error("Scheduled task: Steam app sync failed")
+
+
+@util.close_old_connections
+def purge_shared_keys():
+    """Scheduled task: clear the keys of revealed and expired share links."""
+    logger.info("Scheduled task: purged %d shared keys", purge_finished_shares())
 
 
 class Command(BaseCommand):
@@ -38,6 +45,15 @@ class Command(BaseCommand):
             replace_existing=True,
         )
         logger.info("Registered job: sync_steam_apps — runs daily at 02:00 UTC")
+
+        scheduler.add_job(
+            purge_shared_keys,
+            trigger=CronTrigger(hour=3, minute=0),
+            id="purge_shared_keys",
+            max_instances=1,
+            replace_existing=True,
+        )
+        logger.info("Registered job: purge_shared_keys — runs daily at 03:00 UTC")
 
         try:
             logger.info("Starting scheduler...")

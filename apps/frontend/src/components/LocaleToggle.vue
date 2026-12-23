@@ -45,7 +45,7 @@ function selectLocale(loc: (typeof SUPPORTED_LOCALES)[number]) {
   isOpen.value = false
   // Replace locale prefix in the current path
   const newPath = route.path.replace(/^\/(en|fr)/, `/${loc}`)
-  router.replace({ path: newPath, query: route.query })
+  router.replace({ path: newPath, query: route.query, hash: route.hash })
 }
 
 function onClickOutside(e: MouseEvent) {

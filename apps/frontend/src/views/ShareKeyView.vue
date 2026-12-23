@@ -28,6 +28,7 @@
         <div class="status" v-if="shareInfo.expired">{{ t('share.expired') }}</div>
         <div class="status" v-else-if="shareInfo.revealed">{{ t('share.revealed') }}</div>
         <div class="status" v-else-if="shareInfo.used">{{ t('share.used') }}</div>
+        <div class="status" v-else-if="missingSecret && !revealedKey">{{ t('share.incompleteLink') }}</div>
 
         <div class="promo-card">
           <div class="promo-text">
@@ -85,7 +86,8 @@ import Textarea from 'primevue/textarea'
 import { useToast } from 'primevue/usetoast'
 import GameInfo from '@/components/GameInfo.vue'
 import { ensureCSRFToken, TURNSTILE_SITE_KEY } from '@/api/apiHelper'
-import { getShareInfo, revealSharedKey } from '@/api/keys'
+import { getShareInfo, revealSharedKey, ShareDecryptError } from '@/api/keys'
+import { shareSecretFromHash } from '@/utils/crypto'
 import { useI18n } from 'vue-i18n'
 
 interface ShareInfo {
@@ -101,6 +103,7 @@ interface ShareInfo {
   expired: boolean
   used: boolean
   message_sent?: boolean
+  encrypted: boolean
 }
 
 declare global {
@@ -127,8 +130,11 @@ const revealing = ref(false)
 const { t, locale } = useI18n()
 
 const shareToken = computed(() => String(route.params.token || ''))
+const shareSecret = computed(() => shareSecretFromHash(route.hash))
+// Revealing consumes the link: without the secret, the key would be lost for the recipient
+const missingSecret = computed(() => Boolean(shareInfo.value?.encrypted) && !shareSecret.value)
 const canReveal = computed(() => {
-  if (!shareInfo.value) return false
+  if (!shareInfo.value || missingSecret.value) return false
   return !shareInfo.value.expired && !shareInfo.value.revealed && !shareInfo.value.used
 })
 
@@ -237,13 +243,18 @@ async function revealKey() {
   }
   revealing.value = true
   try {
-    const data = await revealSharedKey(shareToken.value, revealToken.value, message.value)
+    const data = await revealSharedKey(shareToken.value, shareSecret.value, revealToken.value, message.value)
     revealedKey.value = data.key
     message.value = ''
     sessionStorage.setItem(storageKey.value, data.key)
     await loadShareInfo()
     toast.add({ severity: 'success', summary: t('share.keyRevealed'), detail: t('share.keyRevealedDetail'), life: 2000 })
   } catch (err: any) {
+    if (err instanceof ShareDecryptError) {
+      error.value = t('share.decryptFailed')
+      await loadShareInfo()
+      return
+    }
     toast.add({ severity: 'error', summary: t('common.error'), detail: err?.response?.data?.error || t('share.revealFailed'), life: 3000 })
   } finally {
     revealing.value = false
