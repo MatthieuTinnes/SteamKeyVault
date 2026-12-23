@@ -4,7 +4,6 @@
     :header="t('games.confirmDelete')" 
     :modal="true" 
     :style="{ width: 'min(24rem, 90vw)' }"
-    class="p-fluid"
   >
     <div class="confirmation-content">
       <div class="message-container">
@@ -67,7 +66,7 @@ function confirm() {
 
 .warning-icon {
   font-size: 2rem;
-  color: var(--red-400);
+  color: var(--p-red-400);
 }
 
 .message-text {
@@ -81,7 +80,7 @@ function confirm() {
 }
 
 .warning-text {
-  color: var(--red-300);
+  color: var(--p-red-300);
 }
 
 .dialog-footer {

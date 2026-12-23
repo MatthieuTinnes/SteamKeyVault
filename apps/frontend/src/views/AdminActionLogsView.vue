@@ -25,7 +25,7 @@
         </div>
         <div class="field">
           <label>{{ t('admin.logs.action') }}</label>
-          <Dropdown
+          <Select
             v-model="actionFilter"
             :options="actionOptions"
             optionLabel="label"
@@ -142,7 +142,7 @@ import DataTable from 'primevue/datatable'
 import Column from 'primevue/column'
 import Button from 'primevue/button'
 import InputText from 'primevue/inputtext'
-import Dropdown from 'primevue/dropdown'
+import Select from 'primevue/select'
 import { getActionLogStats, getActionLogs } from '@/api/admin'
 import type { ActionLogEntry, ActionLogStats } from '@/api/admin'
 import { showErrorToast } from '@/utils/toast'
